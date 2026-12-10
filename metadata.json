@@ -1,0 +1,6 @@
+{
+  "name": "HTML ভল্ট",
+  "description": "সুদিপ্ত কুমার সরকারের নিজস্ব HTML অ্যাপ লাইব্রেরি ও পূর্ণ পর্দার রানার।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

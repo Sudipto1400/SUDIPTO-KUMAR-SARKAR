@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সুদিপ্ত কুমার সরকার — HTML ভল্ট</title>
+<meta name="claude:search" content="Sudipto Kumar Sarkar's personal Bengali app launcher where you save your own HTML files or pasted code and run them like apps in a full-screen frame. Icon grid with search, favourites, editor, backup and import, light and dark jade themes. Also known as an HTML app library, snippet manager or personal app store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ef;--s1:#fbfdfb;--s2:#e1eae4;--ink:#10231d;--mut:#5f766c;--line:rgba(16,35,29,.12);--ac:#0b6b56;--acInk:#fff;--star:#d99a06;--dan:#b3261e;--sh:0 16px 32px -16px rgba(8,50,40,.45);--glow:rgba(11,107,86,.16);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07130f;--s1:#0e1f19;--s2:#16302a;--ink:#e6f1ea;--mut:#8aa79b;--line:rgba(230,241,234,.1);--ac:#7bdcb5;--acInk:#06231b;--star:#f2c14e;--dan:#ff8a80;--sh:0 18px 36px -16px #000;--glow:rgba(123,220,181,.15);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07130f;--s1:#0e1f19;--s2:#16302a;--ink:#e6f1ea;--mut:#8aa79b;--line:rgba(230,241,234,.1);--ac:#7bdcb5;--acInk:#06231b;--star:#f2c14e;--dan:#ff8a80;--sh:0 18px 36px -16px #000;--glow:rgba(123,220,181,.15);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(720px 380px at 0 -90px,var(--glow),transparent 72%),var(--bg);font:15px/1.6 'Hind Siliguri',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px)}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 21px 'Noto Serif Bengali',serif}
+.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--ac);color:var(--acInk)}
+.search{order:3;flex:1 1 100%;display:flex;align-items:center;gap:8px;height:42px;padding:0 13px;border-radius:13px;background:var(--s2);color:var(--mut)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 17px;border-radius:13px;font-weight:600;white-space:nowrap}
+.pri{background:var(--ac);color:var(--acInk)}
+.gh{background:var(--s2)}
+.ib{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--s2)}
+.hero{padding:34px 0 8px}
+h1{font:700 clamp(27px,6.4vw,44px)/1.35 'Noto Serif Bengali',serif;margin:0 0 8px}
+.lead{margin:0;color:var(--mut);max-width:46ch}
+.meta{margin:14px 0 0;font-size:13px;color:var(--mut)}
+.seg{display:inline-flex;gap:4px;margin-top:22px;padding:4px;border-radius:14px;background:var(--s2)}
+.seg button{padding:6px 16px;border-radius:10px;font-weight:500;color:var(--mut)}
+.seg button.on{background:var(--s1);color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.3)}
+.warn{margin:16px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--star) 18%,transparent);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:30px 12px;padding:30px 0 40px}
+.t{text-align:center;cursor:pointer;border-radius:16px}
+.ico{position:relative;width:min(100%,88px);aspect-ratio:1;margin:0 auto 10px;border-radius:27%;display:grid;place-items:center;font-size:38px;line-height:1;background:linear-gradient(150deg,hsl(var(--h) 62% 58%),hsl(calc(var(--h) + 38) 66% 33%));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -9px 16px rgba(0,0,0,.2),var(--sh);transition:transform .18s}
+.ico::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 46%);pointer-events:none}
+.t:active .ico{transform:scale(.94)}
+@media(hover:hover){.t:hover .ico{transform:translateY(-3px)}}
+.more{position:absolute;z-index:2;top:-8px;right:-8px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--s1);border:1px solid var(--line);color:var(--ink);box-shadow:0 3px 8px -3px rgba(0,0,0,.4)}
+.more .i{width:15px;height:15px;fill:currentColor}
+.st{position:absolute;z-index:2;top:-6px;left:-6px;display:grid}
+.st .i{width:20px;height:20px;fill:var(--star);stroke:var(--star)}
+.t h3{margin:0;font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t p{margin:2px 0 0;font-size:12px;line-height:1.4;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mut)}
+.empty h2{margin:0 0 6px;color:var(--ink);font:700 22px 'Noto Serif Bengali',serif}
+.empty .btn{margin-top:16px}
+.foot{padding:10px 0 40px;font-size:12.5px;color:var(--mut)}
+.mask{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(3,10,7,.62);backdrop-filter:blur(7px)}
+.mask.on{display:flex}
+.mask.bot{align-items:flex-end}
+.modal{width:min(620px,100%);max-height:100%;overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);padding:22px;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.modal h2{margin:0 0 14px;font:700 21px 'Noto Serif Bengali',serif}
+.f{display:block;margin:0 0 13px;font-size:13px;font-weight:500;color:var(--mut)}
+.f input[type=text],.f textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--ink);outline:0;font-size:15px}
+.f input:focus,.f textarea:focus{border-color:var(--ac)}
+.two{display:grid;grid-template-columns:96px 1fr;gap:12px}
+.code{min-height:210px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace!important;white-space:pre;direction:ltr;resize:vertical}
+.ems{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.ems button{width:36px;height:36px;border-radius:10px;background:var(--s2);font-size:19px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:13.5px}
+.chk input{margin-top:5px;accent-color:var(--ac)}
+.chk small{display:block;color:var(--mut)}
+.hint{margin:-6px 0 14px;font-size:12px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.rows{display:grid;gap:4px;margin-top:14px}
+.rows button{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:13px;text-align:left;font-weight:500}
+.rows button:hover{background:var(--s2)}
+.dan{color:var(--dan)}
+.shh{display:flex;gap:14px;align-items:center}
+.mi{width:56px;height:56px;border-radius:27%;display:grid;place-items:center;font-size:27px;background:linear-gradient(150deg,hsl(var(--h) 62% 58%),hsl(calc(var(--h) + 38) 66% 33%))}
+.shh small{display:block;color:var(--mut);line-height:1.4}
+.viewer{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:var(--bg)}
+.viewer.on{display:flex}
+.vbar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--s1);border-bottom:1px solid var(--line)}
+.vbar h2{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar .ib{width:38px;height:38px}
+#fr{flex:1;width:100%;border:0;background:#fff}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:90;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;transition:.22s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.drop{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);font:700 24px 'Noto Serif Bengali',serif;border:3px dashed var(--ac);margin:12px;border-radius:26px}
+.drop.on{display:grid}
+@media(min-width:720px){.search{order:0;flex:0 1 380px;margin:0 8px}.brand{margin-right:0}.bar{flex-wrap:nowrap}.bar .sp{flex:1}.grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}.mask.bot{align-items:center}}
+@media(max-width:480px){.brand{font-size:17px;gap:8px}.lbl{display:none}.btn.pri{padding:0;width:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18.3 5.8 21.6 7 14.7 2 9.8l6.9-1z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></symbol>
+</svg>
+
+<header class="top"><div class="w bar">
+  <div class="brand"><span class="logo" style="font:700 17px 'Noto Serif Bengali',serif">সু</span>সুদিপ্তের ভল্ট</div>
+  <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="অ্যাপ খুঁজুন…" aria-label="অ্যাপ খুঁজুন"></label>
+  <button class="ib" id="bk" title="ব্যাকআপ ও ইমপোর্ট" aria-label="ব্যাকআপ"><svg class="i"><use href="#i-box"/></svg></button>
+  <button class="ib" id="th" title="থিম বদলান" aria-label="থিম"></button>
+  <button class="btn pri" id="new" aria-label="নতুন অ্যাপ"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">নতুন অ্যাপ</span></button>
+</div></header>
+
+<main class="w">
+  <section class="hero">
+    <h1>সুদিপ্ত কুমার সরকারের নিজস্ব অ্যাপ লাইব্রেরি।</h1>
+    <p class="lead">কোড পেস্ট করুন বা ফাইল ছেড়ে দিন। এক ট্যাপেই অ্যাপের মতো পুরো পর্দায় চলবে।</p>
+    <p class="meta" id="stats"></p>
+    <div class="seg" id="seg"><button class="on" data-t="all">সব</button><button data-t="fav">প্রিয়</button><button data-t="rec">সাম্প্রতিক</button></div>
+    <p class="warn" id="warn" hidden>এই ব্রাউজারে স্থায়ী সংরক্ষণ চালু নেই। ট্যাব বন্ধ করলে অ্যাপগুলো হারিয়ে যাবে, তাই ব্যাকআপ নিয়ে রাখুন।</p>
+  </section>
+  <div class="grid" id="grid"></div>
+  <p class="foot">সব ডেটা শুধু এই ব্রাউজারে সংরক্ষিত থাকে। ডিভাইস বা ব্রাউজার বদলানোর আগে ব্যাকআপ নিন। সুদিপ্ত কুমার সরকারের ব্যক্তিগত সংগ্রহ।</p>
+</main>
+
+<div class="mask" id="mEdit"><div class="modal" role="dialog" aria-modal="true">
+  <h2 id="eT">নতুন অ্যাপ যোগ করুন</h2>
+  <div class="two">
+    <label class="f">আইকন<input type="text" id="fI" maxlength="4" style="text-align:center;font-size:22px"></label>
+    <label class="f">নাম<input type="text" id="fT" placeholder="যেমন: হিসাবের খাতা"></label>
+  </div>
+  <div class="ems" id="ems"></div>
+  <label class="f">ছোট বিবরণ (ঐচ্ছিক)<input type="text" id="fD"></label>
+  <label class="f">HTML কোড<textarea id="fC" class="code" spellcheck="false" placeholder="এখানে পুরো HTML কোড পেস্ট করুন…"></textarea></label>
+  <p class="hint">সম্পূর্ণ এক ফাইলের অ্যাপ সবচেয়ে ভালো চলে। বাইরের ছবি ও নেটওয়ার্ক রিকোয়েস্ট ব্লক হতে পারে।</p>
+  <label class="chk"><input type="checkbox" id="fS"><span>অ্যাপকে নিজের ডেটা সংরক্ষণ করতে দিন<small>লোকাল স্টোরেজ ব্যবহার করে এমন অ্যাপের জন্য চালু করুন। শুধু বিশ্বস্ত কোডে চালু রাখুন।</small></span></label>
+  <div class="acts">
+    <button class="btn gh" id="fF"><svg class="i"><use href="#i-up"/></svg>ফাইল থেকে নিন</button>
+    <button class="btn gh" data-x="#mEdit">বাতিল</button>
+    <button class="btn gh" id="eSR"><svg class="i"><use href="#i-play"/></svg>সংরক্ষণ করে চালান</button>
+    <button class="btn pri" id="eS">সংরক্ষণ করুন</button>
+  </div>
+  <input type="file" id="fi" accept=".html,.htm,text/html" multiple hidden>
+</div></div>
+
+<div class="mask bot" id="mSh"><div class="modal" role="dialog" aria-modal="true">
+  <div class="shh"><span class="mi" id="shI"></span><div><b id="shT"></b><small id="shD"></small></div></div>
+  <div class="rows">
+    <button data-s="run"><svg class="i"><use href="#i-play"/></svg>চালান</button>
+    <button data-s="edit"><svg class="i"><use href="#i-edit"/></svg>সম্পাদনা করুন</button>
+    <button data-s="fav"><svg class="i"><use href="#i-star"/></svg><span id="shF"></span></button>
+    <button data-s="dup"><svg class="i"><use href="#i-copy"/></svg>কপি তৈরি করুন</button>
+    <button data-s="del" class="dan"><svg class="i"><use href="#i-trash"/></svg>মুছে ফেলুন</button>
+  </div>
+</div></div>
+
+<div class="mask" id="mBk"><div class="modal" role="dialog" aria-modal="true">
+  <h2>ব্যাকআপ ও ইমপোর্ট</h2>
+  <p class="hint" style="margin-top:-4px">সব অ্যাপ JSON আকারে নিচে আছে। কপি করে নিরাপদ জায়গায় রাখুন। পরে এখানে পেস্ট করে ইমপোর্ট করুন।</p>
+  <label class="f"><textarea id="bJ" class="code" spellcheck="false" style="min-height:180px"></textarea></label>
+  <div class="acts">
+    <button class="btn gh" id="bF">JSON ফাইল খুলুন</button>
+    <button class="btn gh" id="bCp"><svg class="i"><use href="#i-copy"/></svg>কপি করুন</button>
+    <button class="btn pri" id="bI">ইমপোর্ট করুন</button>
+  </div>
+  <input type="file" id="bfi" accept=".json,application/json" hidden>
+</div></div>
+
+<div class="mask" id="mC"><div class="modal" style="width:min(420px,100%)" role="alertdialog" aria-modal="true">
+  <h2>নিশ্চিত করুন</h2><p id="cM" style="margin:0 0 18px"></p>
+  <div class="acts"><button class="btn gh" id="cN">বাতিল</button><button class="btn pri" id="cY" style="background:var(--dan);color:var(--bg)">মুছে ফেলুন</button></div>
+</div></div>
+
+<div class="viewer" id="viewer">
+  <div class="vbar">
+    <button class="ib" id="vB" title="লাইব্রেরিতে ফিরুন" aria-label="ফিরে যান"><svg class="i"><use href="#i-back"/></svg></button>
+    <h2 id="vT"></h2>
+    <button class="ib" id="vR" title="রিলোড" aria-label="রিলোড"><svg class="i"><use href="#i-refresh"/></svg></button>
+    <button class="ib" id="vE" title="সম্পাদনা" aria-label="সম্পাদনা"><svg class="i"><use href="#i-edit"/></svg></button>
+    <button class="ib" id="vN" title="নতুন ট্যাবে খুলুন" aria-label="নতুন ট্যাব"><svg class="i"><use href="#i-ext"/></svg></button>
+    <button class="ib" id="vF" title="পূর্ণ পর্দা" aria-label="পূর্ণ পর্দা"><svg class="i"><use href="#i-full"/></svg></button>
+  </div>
+  <iframe id="fr" title="অ্যাপ"></iframe>
+</div>
+<div class="drop" id="drop">HTML ফাইল এখানে ছেড়ে দিন</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>Number(n).toLocaleString('bn-BD');
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const uid=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const hue=a=>Math.abs([...a.id].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%360;
+const guess=c=>((c.match(/<title[^>]*>([^<]*)/i)||[])[1]||'').trim();
+let apps=[],tab='all',q='',db=null,editId=null,runId=null,shId=null;
+
+const SAMPLE=`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>স্টপওয়াচ</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#fff;font-family:system-ui,sans-serif}main{text-align:center}h1{font-size:64px;font-weight:200;font-variant-numeric:tabular-nums;margin:0 0 20px}button{border:0;border-radius:99px;padding:12px 26px;margin:4px;font-size:16px;background:#7bdcb5;color:#06231b;font-weight:600}button+button{background:#334155;color:#fff}</style><main><h1 id=t>00:00.0</h1><button onclick=s()>শুরু / থামুন</button><button onclick=r()>রিসেট</button></main><script>let v=0,i=0;const t=document.getElementById('t');function f(){const m=Math.floor(v/600),s=((v%600)/10).toFixed(1);t.textContent=String(m).padStart(2,'0')+':'+s.padStart(4,'0')}function s(){i?(clearInterval(i),i=0):i=setInterval(()=>{v++;f()},100)}function r(){clearInterval(i);i=0;v=0;f()}<\/script>`;
+
+/* storage: IndexedDB with in-memory fallback */
+const openDB=()=>new Promise(r=>{try{const o=indexedDB.open('html-vault',1);o.onupgradeneeded=()=>o.result.createObjectStore('apps',{keyPath:'id'});o.onsuccess=()=>r(o.result);o.onerror=o.onblocked=()=>r(null)}catch(e){r(null)}});
+const tx=(m,f)=>new Promise(r=>{if(!db)return r(null);try{const t=db.transaction('apps',m),rq=f(t.objectStore('apps'));t.oncomplete=()=>r(rq.result);t.onerror=t.onabort=()=>r(null)}catch(e){r(null)}});
+const put=a=>tx('readwrite',s=>s.put(a));
+
+/* ui helpers */
+const show=s=>$(s).classList.add('on'),hide=s=>$(s).classList.remove('on');
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const ask=m=>new Promise(r=>{$('#cM').textContent=m;show('#mC');const d=v=>{hide('#mC');r(v)};$('#cY').onclick=()=>d(true);$('#cN').onclick=()=>d(false)});
+const root=document.documentElement;
+const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const themeIcon=()=>$('#th').innerHTML=ic(dark()?'sun':'moon');
+
+function list(){
+  let l=apps.filter(a=>(a.title+' '+(a.desc||'')).toLowerCase().includes(q));
+  if(tab==='fav')l=l.filter(a=>a.fav);
+  if(tab==='rec')l=l.filter(a=>a.opened).sort((a,b)=>b.opened-a.opened);
+  else l.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||b.updated-a.updated);
+  return l;
+}
+function render(){
+  const l=list(),kb=Math.round(apps.reduce((s,a)=>s+a.code.length,0)/1024);
+  $('#stats').textContent=`${bn(apps.length)}টি অ্যাপ, ${bn(apps.filter(a=>a.fav).length)}টি প্রিয়, মোট ${bn(kb)} কেবি`;
+  $$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('#grid').innerHTML=l.length?l.map(a=>`<div class="t" role="button" tabindex="0" data-id="${a.id}" data-act="run" style="--h:${hue(a)}"><div class="ico">${esc(a.icon)}${a.fav?`<span class="st">${ic('star')}</span>`:''}<button class="more" data-act="more" aria-label="আরও বিকল্প">${ic('dots')}</button></div><h3>${esc(a.title)}</h3><p>${esc(a.desc||'')}</p></div>`).join(''):
+  (apps.length?`<div class="empty"><h2>কিছু পাওয়া যায়নি</h2><p>${tab==='all'?'অন্য শব্দে খুঁজে দেখুন।':'এই তালিকায় এখনো কোনো অ্যাপ নেই।'}</p></div>`:
+  `<div class="empty"><h2>এখনো কোনো অ্যাপ নেই</h2><p>HTML কোড পেস্ট করুন অথবা ফাইল এখানে ছেড়ে দিন।</p><button class="btn pri" data-act="add">${ic('plus')}প্রথম অ্যাপ যোগ করুন</button></div>`);
+}
+
+/* actions */
+function run(id){
+  const a=apps.find(x=>x.id===id);if(!a)return;
+  a.opened=Date.now();put(a);runId=id;
+  $('#vT').textContent=a.icon+' '+a.title;
+  const f=$('#fr');
+  f.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock'+(a.storage?' allow-same-origin':''));
+  f.srcdoc=a.code;$('#viewer').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeV(){$('#fr').srcdoc='';hide('#viewer');document.body.style.overflow='';runId=null;render()}
+function edit(id){
+  editId=id||null;
+  const a=id?apps.find(x=>x.id===id):{title:'',icon:'🚀',desc:'',code:'',storage:false};
+  $('#eT').textContent=id?'অ্যাপ সম্পাদনা':'নতুন অ্যাপ যোগ করুন';
+  $('#fT').value=a.title;$('#fI').value=a.icon;$('#fD').value=a.desc||'';$('#fC').value=a.code;$('#fS').checked=!!a.storage;
+  show('#mEdit');
+}
+async function saveEd(go){
+  const code=$('#fC').value;if(!code.trim())return toast('আগে HTML কোড দিন');
+  let a=editId&&apps.find(x=>x.id===editId);
+  if(!a){a={id:uid(),created:Date.now(),opened:0,fav:false};apps.push(a)}
+  Object.assign(a,{title:$('#fT').value.trim()||guess(code)||'নামহীন অ্যাপ',icon:$('#fI').value.trim()||'🧩',desc:$('#fD').value.trim(),code,storage:$('#fS').checked,updated:Date.now()});
+  await put(a);hide('#mEdit');
+  if(runId){closeV()}
+  render();toast('সংরক্ষিত হয়েছে');if(go)run(a.id);
+}
+async function act(name,id){
+  const a=apps.find(x=>x.id===id);if(!a)return;
+  if(name==='run')run(id);
+  else if(name==='edit')edit(id);
+  else if(name==='fav'){a.fav=!a.fav;await put(a);render()}
+  else if(name==='dup'){const c={...a,id:uid(),title:a.title+' (কপি)',created:Date.now(),updated:Date.now(),opened:0,fav:false};apps.push(c);await put(c);render();toast('কপি তৈরি হয়েছে')}
+  else if(name==='del'&&await ask(`“${a.title}” মুছে ফেলবেন? এটি ফেরানো যাবে না।`)){apps=apps.filter(x=>x!==a);await tx('readwrite',s=>s.delete(id));render();toast('মুছে ফেলা হয়েছে')}
+}
+function sheet(id){
+  const a=apps.find(x=>x.id===id);shId=id;
+  $('#mSh .mi').style.setProperty('--h',hue(a));
+  $('#shI').textContent=a.icon;$('#shT').textContent=a.title;$('#shD').textContent=a.desc||'';
+  $('#shF').textContent=a.fav?'প্রিয় থেকে সরান':'প্রিয়তে রাখুন';show('#mSh');
+}
+const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(String(x.result));x.onerror=()=>r('');x.readAsText(f)});
+async function files(fl,inEd){
+  const hs=[...fl].filter(f=>/\.html?$/i.test(f.name)||f.type==='text/html');
+  if(!hs.length)return toast('শুধু .html ফাইল দিন');
+  if(inEd&&hs.length===1){const c=await rd(hs[0]);$('#fC').value=c;if(!$('#fT').value)$('#fT').value=guess(c)||hs[0].name.replace(/\.html?$/i,'');return toast('ফাইল লোড হয়েছে')}
+  for(const f of hs){const c=await rd(f),a={id:uid(),title:guess(c)||f.name.replace(/\.html?$/i,''),icon:'🧩',desc:'',code:c,storage:false,fav:false,created:Date.now(),updated:Date.now(),opened:0};apps.push(a);await put(a)}
+  hide('#mEdit');render();toast(`${bn(hs.length)}টি অ্যাপ যোগ হয়েছে`);
+}
+
+/* wiring */
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const n=b.dataset.act,t=b.closest('[data-id]');
+  if(n==='add')edit();else if(n==='more')sheet(t.dataset.id);else act(n,t.dataset.id);
+});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.act==='run')act('run',e.target.dataset.id)});
+$('#mSh').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;hide('#mSh');act(b.dataset.s,shId)});
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
+$('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+$('#new').onclick=()=>edit();
+$('#eS').onclick=()=>saveEd(false);$('#eSR').onclick=()=>saveEd(true);
+$('#fF').onclick=()=>$('#fi').click();
+$('#fi').onchange=e=>{files(e.target.files,true);e.target.value=''};
+$('#ems').innerHTML=['🚀','🧮','🎮','📝','🎨','📊','⏱️','🧠','🛠️','📚','🌐','✨'].map(x=>`<button type="button">${x}</button>`).join('');
+$('#ems').onclick=e=>{if(e.target.matches('button'))$('#fI').value=e.target.textContent};
+$$('[data-x]').forEach(b=>b.onclick=()=>hide(b.dataset.x));
+$$('.mask').forEach(m=>m.addEventListener('pointerdown',e=>{if(e.target===m&&m.id!=='mC')m.classList.remove('on')}));
+$('#th').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('hv_theme',t)}catch(e){}themeIcon()};
+$('#bk').onclick=()=>{$('#bJ').value=JSON.stringify({v:1,apps},null,1);show('#mBk')};
+$('#bF').onclick=()=>$('#bfi').click();
+$('#bfi').onchange=async e=>{const f=e.target.files[0];if(f)$('#bJ').value=await rd(f);e.target.value=''};
+$('#bCp').onclick=async()=>{const t=$('#bJ');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();try{document.execCommand('copy')}catch(_){}}toast('কপি হয়েছে')};
+$('#bI').onclick=async()=>{
+  try{
+    const d=JSON.parse($('#bJ').value),l=Array.isArray(d)?d:d.apps;if(!Array.isArray(l))throw 0;let n=0;
+    for(const x of l){
+      if(!x||typeof x.code!=='string')continue;
+      const a={id:typeof x.id==='string'&&x.id?x.id:uid(),title:x.title||'নামহীন অ্যাপ',icon:x.icon||'🧩',desc:x.desc||'',code:x.code,storage:!!x.storage,fav:!!x.fav,created:x.created||Date.now(),updated:Date.now(),opened:x.opened||0};
+      const i=apps.findIndex(y=>y.id===a.id);i<0?apps.push(a):apps[i]=a;await put(a);n++;
+    }
+    render();hide('#mBk');toast(`${bn(n)}টি অ্যাপ ইমপোর্ট হয়েছে`);
+  }catch(e){toast('JSON সঠিক নয়, আবার দেখুন')}
+};
+$('#vB').onclick=closeV;
+$('#vR').onclick=()=>{const f=$('#fr'),c=f.srcdoc;f.srcdoc='';setTimeout(()=>f.srcdoc=c,30)};
+$('#vE').onclick=()=>{const id=runId;closeV();edit(id)};
+$('#vF').onclick=()=>{try{$('#viewer').requestFullscreen().catch(()=>toast('পূর্ণ পর্দা চালু করা যায়নি'))}catch(e){toast('পূর্ণ পর্দা চালু করা যায়নি')}};
+$('#vN').onclick=()=>{const a=apps.find(x=>x.id===runId);if(!a)return;try{const u=URL.createObjectURL(new Blob([a.code],{type:'text/html'}));if(!window.open(u,'_blank'))toast('নতুন ট্যাব ব্লক হয়েছে')}catch(e){toast('নতুন ট্যাবে খোলা যায়নি')}};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const m=$$('.mask.on').pop();if(m){m.id==='mC'?$('#cN').click():m.classList.remove('on')}else if(runId)closeV()});
+addEventListener('dragover',e=>{e.preventDefault();if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))show('#drop')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)hide('#drop')});
+addEventListener('drop',e=>{e.preventDefault();hide('#drop');if(e.dataTransfer.files.length)files(e.dataTransfer.files,$('#mEdit').classList.contains('on'))});
+
+/* boot */
+try{const t=localStorage.getItem('hv_theme');if(t)root.dataset.theme=t}catch(e){}
+themeIcon();
+(async()=>{
+  db=await openDB();
+  if(db)apps=(await tx('readonly',s=>s.getAll()))||[];else $('#warn').hidden=false;
+  let seeded=false;try{seeded=!!localStorage.getItem('hv_seed')}catch(e){}
+  if(!seeded&&!apps.length){const a={id:uid(),title:'স্টপওয়াচ',icon:'⏱️',desc:'নমুনা অ্যাপ, চাইলে মুছে দিন',code:SAMPLE,storage:false,fav:false,created:Date.now(),updated:Date.now(),opened:0};apps.push(a);await put(a)}
+  try{localStorage.setItem('hv_seed','1')}catch(e){}
+  render();
+})();
+})();
+</script>
+</body>
+</html>

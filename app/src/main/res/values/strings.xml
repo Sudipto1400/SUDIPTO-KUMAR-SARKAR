@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">HTML ভল্ট</string>
+    <string name="brand_title">সুদিপ্তের ভল্ট</string>
+    <string name="brand_badge">সু</string>
+    <string name="hero_title">সুদিপ্ত কুমার সরকারের নিজস্ব অ্যাপ লাইব্রেরি।</string>
+    <string name="hero_subtitle">কোড পেস্ট করুন বা HTML ফাইল বেছে নিন। এক ট্যাপেই অ্যাপের মতো পুরো পর্দায় চলবে।</string>
+    <string name="search_placeholder">অ্যাপ খুঁজুন…</string>
+    <string name="action_new_app">নতুন অ্যাপ</string>
+    <string name="action_backup">ব্যাকআপ ও ইমপোর্ট</string>
+    <string name="action_theme">থিম বদলান</string>
+    <string name="tab_all">সব</string>
+    <string name="tab_fav">প্রিয়</string>
+    <string name="tab_rec">সাম্প্রতিক</string>
+    <string name="empty_title">এখনো কোনো অ্যাপ নেই</string>
+    <string name="empty_subtitle">HTML কোড পেস্ট করুন অথবা ফাইল থেকে যোগ করুন।</string>
+    <string name="empty_cta">প্রথম অ্যাপ যোগ করুন</string>
+    <string name="no_match_title">কিছু পাওয়া যায়নি</string>
+    <string name="no_match_all">অন্য শব্দে খুঁজে দেখুন।</string>
+    <string name="no_match_tab">এই তালিকায় এখনো কোনো অ্যাপ নেই।</string>
+    <string name="footer_note">সব ডেটা শুধু এই ডিভাইসে সংরক্ষিত থাকে। ডিভাইস বদলানোর আগে ব্যাকআপ নিন। সুদিপ্ত কুমার সরকারের ব্যক্তিগত সংগ্রহ।</string>
+
+    <string name="editor_title_new">নতুন অ্যাপ যোগ করুন</string>
+    <string name="editor_title_edit">অ্যাপ সম্পাদনা</string>
+    <string name="label_icon">আইকন</string>
+    <string name="label_name">নাম</string>
+    <string name="hint_name">যেমন: হিসাবের খাতা</string>
+    <string name="label_desc">ছোট বিবরণ (ঐচ্ছিক)</string>
+    <string name="label_code">HTML কোড</string>
+    <string name="hint_code">এখানে পুরো HTML কোড পেস্ট করুন…</string>
+    <string name="hint_single_file">সম্পূর্ণ এক ফাইলের অ্যাপ সবচেয়ে ভালো চলে।</string>
+    <string name="label_allow_storage">অ্যাপকে নিজের ডেটা সংরক্ষণ করতে দিন</string>
+    <string name="desc_allow_storage">লোকাল স্টোরেজ ব্যবহার করে এমন অ্যাপের জন্য চালু করুন। শুধু বিশ্বস্ত কোডে চালু রাখুন।</string>
+    <string name="btn_pick_file">ফাইল থেকে নিন</string>
+    <string name="btn_cancel">বাতিল</string>
+    <string name="btn_save_run">সংরক্ষণ করে চালান</string>
+    <string name="btn_save">সংরক্ষণ করুন</string>
+
+    <string name="sheet_run">চালান</string>
+    <string name="sheet_edit">সম্পাদনা করুন</string>
+    <string name="sheet_fav_add">প্রিয়তে রাখুন</string>
+    <string name="sheet_fav_remove">প্রিয় থেকে সরান</string>
+    <string name="sheet_dup">কপি তৈরি করুন</string>
+    <string name="sheet_del">মুছে ফেলুন</string>
+
+    <string name="confirm_title">নিশ্চিত করুন</string>
+    <string name="backup_title">ব্যাকআপ ও ইমপোর্ট</string>
+    <string name="backup_hint">সব অ্যাপ JSON আকারে নিচে আছে। কপি করে বা ফাইল হিসেবে নিরাপদ জায়গায় রাখুন। পরে এখানে পেস্ট করে বা ফাইল খুলে ইমপোর্ট করুন।</string>
+    <string name="btn_open_json">JSON ফাইল খুলুন</string>
+    <string name="btn_save_json">ফাইল সংরক্ষণ</string>
+    <string name="btn_copy">কপি করুন</string>
+    <string name="btn_import">ইমপোর্ট করুন</string>
+
+    <string name="runner_back">লাইব্রেরিতে ফিরুন</string>
+    <string name="runner_reload">রিলোড</string>
+    <string name="runner_edit">সম্পাদনা</string>
+    <string name="runner_fullscreen">পূর্ণ পর্দা</string>
+    <string name="runner_exit_fullscreen">পূর্ণ পর্দা বন্ধ</string>
+    <string name="cd_more">আরও বিকল্প</string>
+    <string name="cd_fav_badge">প্রিয় অ্যাপ</string>
+    <string name="cd_search">অ্যাপ খুঁজুন</string>
+    <string name="cd_clear_search">খোঁজা মুছুন</string>
+</resources>
